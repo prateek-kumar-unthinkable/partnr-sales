@@ -1,0 +1,14 @@
+{
+  "name": "partnr",
+  "private": true,
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test"
+  }
+}

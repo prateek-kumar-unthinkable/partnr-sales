@@ -1,0 +1,29 @@
+node_modules/
+.DS_Store
+*.log
+
+# Expo and React Native
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Generated native projects (see AGENTS.md, "Native code")
+apps/*/ios/
+apps/*/android/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Test and build output
+coverage/
