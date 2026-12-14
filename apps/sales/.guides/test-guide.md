@@ -1,7 +1,5 @@
 # Test guide
 
-Adapted from the testing rules of T3 Code (`pingdotgg/t3code`, `docs/internals/15_testing.md`).
-
 ## Proof and the keep bar
 
 Every change needs **proof** that it works, written in the pull request's Verification section: what you ran, on which device, and what you saw. "Tests pass" alone is not proof. For a user-facing change, run the app.
