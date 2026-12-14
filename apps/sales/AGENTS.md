@@ -1,7 +1,5 @@
 # Partnr Sales app
 
-These rules add to the repository's root `AGENTS.md`.
-
 ## Priority
 
 - Performance and reliability come first.
