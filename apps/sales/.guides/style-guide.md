@@ -11,4 +11,4 @@ Styles use React Native `StyleSheet`. Spacing values come from named constants, 
 ## Icons
 
 - Size an icon with its single `size` prop, never with `width` and `height`.
-- Inside a `Button`, the icon has no `margin`. The `Button` already sets the `gap` between icon and label.
+- Inside a `Button`, set `gap` on the `Button` to space the icon from the label. Give the icon no `margin`.
