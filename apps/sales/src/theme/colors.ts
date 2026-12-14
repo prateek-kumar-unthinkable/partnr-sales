@@ -19,9 +19,13 @@ export type ColorRoles = {
   textPrimary: string;
   /** Body copy and metadata. */
   textSecondary: string;
-  /** Labels, captions and inactive tab labels. */
+  /** Labels, captions, placeholders, footnotes and inactive tab labels. */
   textMuted: string;
-  /** Placeholders, footnotes and disabled text. */
+  /**
+   * Disabled text and decoration only (dots, separators, inactive icons).
+   * About 2.5:1 on white, too faint for text people must read: placeholders,
+   * footnotes and any other readable text use `textMuted`.
+   */
   textFaint: string;
   /** Text on dark or brand fills. */
   textInverse: string;
@@ -126,9 +130,9 @@ export type GradientRoles = {
 export type GradientRole = keyof GradientRoles;
 
 export const lightGradients = {
-  primaryAction: `radial-gradient(120% 160% at 50% 50%, #0d0f14 0%, ${palette.neutral800} 45%, #3a3e48 100%)`,
-  secondaryAction: `radial-gradient(120% 170% at 50% 50%, ${palette.white} 0%, #f4f5f7 55%, #e4e6ea 100%)`,
-  brandAction: `radial-gradient(120% 160% at 50% 30%, #2d5bb5 0%, ${palette.blue700} 45%, ${palette.blue800} 75%, ${palette.blue900} 100%)`,
-  screenHeader: `linear-gradient(180deg, #e8eefb 0%, #f3f6fd 41%, ${palette.white} 100%)`,
-  highlight: `linear-gradient(110deg, #e6eeff 0%, #f3f6ff 48%, #fff3cc 100%)`,
+  primaryAction: `radial-gradient(120% 160% at 50% 50%, ${palette.neutral950} 0%, ${palette.neutral800} 45%, ${palette.neutral710} 100%)`,
+  secondaryAction: `radial-gradient(120% 170% at 50% 50%, ${palette.white} 0%, ${palette.neutral80} 55%, ${palette.neutral210} 100%)`,
+  brandAction: `radial-gradient(120% 160% at 50% 30%, ${palette.blue550} 0%, ${palette.blue700} 45%, ${palette.blue800} 75%, ${palette.blue900} 100%)`,
+  screenHeader: `linear-gradient(180deg, ${palette.blue125} 0%, ${palette.blue25} 41%, ${palette.white} 100%)`,
+  highlight: `linear-gradient(110deg, ${palette.blue150} 0%, ${palette.blue20} 48%, ${palette.yellow75} 100%)`,
 } as const satisfies GradientRoles;
