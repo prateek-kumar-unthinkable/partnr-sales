@@ -27,3 +27,6 @@ GoogleService-Info.plist
 
 # Test and build output
 coverage/
+
+# Client requirements, estimates and plans stay local only
+docs/
