@@ -13,6 +13,14 @@ These rules add to the repository's root `AGENTS.md`.
 - Make large framework, architecture or styling changes only for a clear, stated reason.
 - Use TypeScript aggressively: model the domain in types so wrong code fails to compile.
 
+## Seams
+
+Everything that touches the outside world sits behind a small TypeScript interface in `services/` with a real implementation and a fake for tests: storage, location, camera, push, analytics, crash reporting, feature flags, calling. Features depend on the interface. Swapping a vendor is then a one-folder change.
+
+The network has one seam: `@partnr/api`. Screens read and write server data through hooks in `data/`, which call `@partnr/api`. `fetch`, `axios` and `XMLHttpRequest` are lint errors everywhere in `apps/sales`. The real backend later plugs in at the `Transport` in `packages/api` and nowhere else.
+
+`packages/api/src/generated` is produced by `pnpm --filter @partnr/api generate`. Change the generator or its manifest, then regenerate.
+
 ## Constants
 
 Name every meaningful number. A value for timing, sizing, limits, scoring or layout behaviour lives as a named constant in a constants or config file and is imported where used. Inline literals are fine only for structural values: `0`, `1`, `-1`, loop increments, array indexes, and simple API values where a name would reduce clarity.
