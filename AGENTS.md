@@ -4,6 +4,26 @@ React Native app for field sales executives, built with Expo development builds 
 
 The project is planned as about 200 pull requests over several months. Every rule below exists so that a change in one place cannot silently break another.
 
+## Priority
+
+- Performance and reliability come first.
+- Keep behaviour predictable under load and during failures.
+- When a tradeoff is required, choose correctness and robustness over short-term convenience.
+
+## Work style
+
+- Make large framework, architecture or styling changes only for a clear, stated reason.
+- Use TypeScript aggressively: model the domain in types so wrong code fails to compile.
+
+## Constants
+
+Name every meaningful number. A value for timing, sizing, limits, scoring or layout behaviour lives as a named constant in a constants or config file and is imported where used. Inline literals are fine only for structural values: `0`, `1`, `-1`, loop increments, array indexes, and simple API values where a name would reduce clarity.
+
+## Guides
+
+- Read `.guides/style-guide.md` before writing or reviewing code.
+- Read `.guides/test-guide.md` before writing or changing tests.
+
 ## The gate
 
 `pnpm verify` runs typecheck, lint, the layer check and every test in the workspace. A change is finished when `pnpm verify` is green, and it merges only then.
