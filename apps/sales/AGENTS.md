@@ -17,7 +17,9 @@ These rules add to the repository's root `AGENTS.md`.
 
 Everything that touches the outside world sits behind a small TypeScript interface in `services/` with a real implementation and a fake for tests: storage, location, camera, push, analytics, crash reporting, feature flags, calling. Features depend on the interface. Swapping a vendor is then a one-folder change.
 
-The network has one seam: `@partnr/api`. Screens read and write server data through hooks in `data/`, which call `@partnr/api`. `fetch`, `axios` and `XMLHttpRequest` are lint errors everywhere in `apps/sales`. The real backend later plugs in at the `Transport` in `packages/api` and nowhere else.
+The network has one seam: `@partnr/api`. Screens read and write server data through hooks in `data/`, which call `@partnr/api`. The real backend later plugs in at the `Transport` in `packages/api` and nowhere else.
+
+`services/` and `data/` live in `src/`. Create either one when it does not exist yet.
 
 `packages/api/src/generated` is produced by `pnpm --filter @partnr/api generate`. Change the generator or its manifest, then regenerate.
 
