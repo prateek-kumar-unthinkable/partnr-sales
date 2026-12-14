@@ -1,4 +1,5 @@
 import { ThemeProvider as NavigationThemeProvider } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { createContext, use, type PropsWithChildren } from 'react';
 
 import { themes, type Theme } from './themes';
@@ -16,6 +17,9 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 
   return (
     <ThemeContext value={theme}>
+      {/* Status bar icons follow the app theme, not the device setting, so
+          they stay visible when the device is in dark mode. */}
+      <StatusBar style={theme.dark ? 'light' : 'dark'} />
       <NavigationThemeProvider value={theme.navigation}>{children}</NavigationThemeProvider>
     </ThemeContext>
   );
